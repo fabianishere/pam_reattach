@@ -48,6 +48,18 @@ auth     sufficient   pam_tid.so
 ```
 This will detect the presence of any of `$SSH_CLIENT`, `$SSH_CONNECTION`, or `$SSH_TTY` in the environment, and cause this module to become a no-op.
 
+Alternatively, you can explicitly disable `pam_reatach` using the `ignore_env`
+option and setting the `DISABLE_PAM_REATTACH` environment variable.
+```
+auth     optional     pam_reattach.so ignore_env
+auth     sufficient   pam_tid.so
+...
+```
+
+```
+DISABLE_PAM_REATTACH=1 sudo whoami
+```
+
 For further information, see `reattach_aqua(3)`, `pam_reattach(8)` and `reattach-to-session-namespace(8)`.
 
 ## Installation

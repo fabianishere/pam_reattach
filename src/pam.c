@@ -35,6 +35,7 @@
 #include <reattach.h>
 
 const char *ssh_env_vars[] = {"SSH_CLIENT", "SSH_CONNECTION", "SSH_TTY"};
+const char *dpr_env_vars[] = {"DISABLE_PAM_REATTACH"};
 
 PAM_EXTERN int
 pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, const char **argv)
@@ -51,6 +52,16 @@ pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, const char **argv)
 		for (i = 0; i < sizeof(ssh_env_vars); i++) {
 			if ((env = getenv(ssh_env_vars[i])) != NULL && strlen(env)) {
 				openpam_log(PAM_LOG_ERROR, "Skipping pam_reattach because $%s is present", ssh_env_vars[i]);
+				return PAM_IGNORE;
+			}
+		}
+	}
+
+	/* Disable reattaching if configured to detect the environment variable */
+	if (openpam_get_option(pamh, "ignore_env")) {
+		for (i = 0; i < sizeof(dpr_env_vars); i++) {
+			if ((env = getenv(dpr_env_vars[i])) != NULL && strlen(env)) {
+				openpam_log(PAM_LOG_ERROR, "Skipping pam_reattach because $%s is present", dpr_env_vars[i]);
 				return PAM_IGNORE;
 			}
 		}

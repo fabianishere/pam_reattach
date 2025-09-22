@@ -48,6 +48,11 @@ is in use. This detection is based on the presence of
 or
 .Dv $SSH_TTY
 in the environment.
+.RE .Bl -tag -width ".Cm default_principal"
+.It Cm ignore_env
+Disable reattaching in the presence of the
+.Dv $DISABLE_PAM_REATTACH
+environment variable.
 .Sh SEE ALSO
 .Xr pam.conf 5 ,
 .Xr pam 8
